@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفتاح الإنجاز | للخدمات التعليمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        :root {
+            --bg-gradient: radial-gradient(circle at 50% 50%, #111827 0%, #030712 100%);
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --primary-gold: #fbbf24;
+            --secondary-gold: #d97706;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-glow: rgba(251, 191, 36, 0.15);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cairo', sans-serif;
+            padding: 20px;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* حاوي الكارد الفاخر */
+        .dashboard-container {
+            position: relative;
+            width: 600px;
+            max-width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                        0 0 40px var(--accent-glow);
+            overflow: hidden;
+        }
+
+        /* الهيدر الحديث */
+        .hero-header {
+            padding: 35px 30px;
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .animated-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .brand-title h1 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title p {
+            font-size: 13px;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        /* كود الـ QR المتفاعل */
+        .qr-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        .qr-wrapper:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05) rotate(3deg);
+        }
+        .qr-wrapper:hover svg rect { fill: #000; }
+        .qr-wrapper:hover svg rect[fill="white"] { fill: #fff; }
+
+        /* شريط الترحيب المتوهج */
+        .badge-strip {
+            background: rgba(251, 191, 36, 0.06);
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary-gold);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        /* المحتوى الرئيسي والأعمدة */
+        .main-content {
+            padding: 30px;
+        }
+
+        .grid-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 550px) {
+            .grid-sections { grid-template-columns: 1fr; }
+            .hero-header { flex-direction: column; text-align: center; }
+            .brand-meta { flex-direction: column; gap: 10px; }
+        }
+
+        .interactive-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(251, 191, 36, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-header-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .icon-bubble {
+            width: 40px;
+            height: 40px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-gold);
+        }
+
+        .card-header-icon h3 {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* القائمة التفاعلية الهجينة */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+        }
+
+        .features-list li:last-child { border: none; }
+
+        .features-list li:hover {
+            color: var(--text-light);
+            transform: translateX(-5px);
+        }
+
+        .features-list li::before {
+            content: "✦";
+            color: var(--primary-gold);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+        .features-list li:hover::before {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* لوحة اتصال النيون الرقمية */
+        .comms-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .comms-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .main-phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .main-phone-btn:hover {
+            color: var(--primary-gold);
+            transform: scale(1.03);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+        }
+
+        .main-phone-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary-gold);
+        }
+
+        /* أزرار السوشيال الممتدة */
+        .action-triggers {
+            display: flex;
+            gap: 12px;
+        }
+
+        .trigger-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .trigger-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-whatsapp { background: #16a34a; }
+        .btn-whatsapp:hover { background: #15803d; box-shadow: 0 0 20px rgba(22, 163, 74, 0.4); }
+
+        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-instagram:hover { box-shadow: 0 0 20px rgba(220, 39, 67, 0.4); }
+
+        .trigger-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* الفوتر المتناسق */
+        .footer-tag {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="hero-header">
+            <div class="brand-meta">
+                <div class="animated-logo">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="7" cy="7" r="5"/>
+                        <path d="M11 11 L18 18 M18 14 L20 16 L22 14 L20 12 Z"/>
+                    </svg>
+                </div>
+                <div class="brand-title">
+                    <h1>مفتاح الإنجاز</h1>
+                    <p>المستشار الأكاديمي والجامعي المعتمد</p>
+                </div>
+            </div>
+            
+            <div class="qr-wrapper" title="مسح سريع">
+                <svg width="50" height="50" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="21" height="21" fill="transparent"/>
+                    <rect x="1" y="1" width="7" height="7" fill="#fbbf24"/>
+                    <rect x="2" y="2" width="5" height="5" fill="#111827"/>
+                    <rect x="3" y="3" width="3" height="3" fill="#fbbf24"/>
+                    <rect x="13" y="1" width="7" height="7" fill="#fbbf24"/>
+                    <rect x="14" y="2" width="5" height="5" fill="#111827"/>
+                    <rect x="15" y="3" width="3" height="3" fill="#fbbf24"/>
+                    <rect x="1" y="13" width="7" height="7" fill="#fbbf24"/>
+                    <rect x="2" y="14" width="5" height="5" fill="#111827"/>
+                    <rect x="3" y="15" width="3" height="3" fill="#fbbf24"/>
+                    <rect x="9" y="1" width="1" height="1" fill="#fff"/>
+                    <rect x="11" y="1" width="1" height="2" fill="#fff"/>
+                    <rect x="9" y="3" width="2" height="1" fill="#fff"/>
+                    <rect x="14" y="13" width="2" height="2" fill="#fff"/>
+                    <rect x="17" y="16" width="3" height="2" fill="#fff"/>
+                </svg>
+            </div>
+        </header>
+
+        <div class="badge-strip">
+            ✦ بوابتكم الاحترافية لتسهيل مسيرتكم التعليمية والتربوية ✦
+        </div>
+
+        <main class="main-content">
+            <div class="grid-sections">
+                
+                <section class="interactive-card">
+                    <div class="card-header-icon">
+                        <div class="icon-bubble">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+                            </svg>
+                        </div>
+                        <h3>الطلاب<br>والدراسات العليا</h3>
+                    </div>
+                    <ul class="features-list">
+                        <li>إعداد رسائل الماجستير والدكتوراه</li>
+                        <li>حل وإسناد مهمات دبلوم TEPD</li>
+                        <li>التدريب المهني المتقدم للمعلمين</li>
+                        <li>صياغة وتعديل المقالات الأكاديمية</li>
+                        <li>بحوث الاستقصاء وملفات الإنجاز</li>
+                    </ul>
+                </section>
+
+                <section class="interactive-card">
+                    <div class="card-header-icon">
+                        <div class="icon-bubble">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <h3>الهيئات التدريسية<br>والميدان التربوي</h3>
+                    </div>
+                    <ul class="features-list">
+                        <li>طباعة وتنسيق الاختبارات المدرسية</li>
+                        <li>تفريغ البيانات ورصد العلامات بدقة</li>
+                        <li>بناء وهندسة الاختبارات الرقمية</li>
+                        <li>تأمين كافة متطلبات الحقل التربوي</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="comms-panel">
+                <div class="comms-title">قنوات التواصل الفوري والمباشر</div>
+                <a href="https://wa.me/962770289908" class="main-phone-btn" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                    0770289908
+                </a>
+                
+                <div class="action-triggers">
+                    <a href="https://wa.me/962770289908" class="trigger-btn btn-whatsapp" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.633-1.019-5.101-2.872-6.958C16.59 1.942 14.121.921 11.49.921c-5.43 0-9.853 4.414-9.856 9.847-.001 1.774.475 3.5 1.376 5.007L1.97 20.377l4.677-1.223z"/></svg>
+                        واتساب مكاتبة
+                    </a>
+                    <a href="https://www.instagram.com/kutnare?igsh=YWMzcmFzanA5M3J6" class="trigger-btn btn-instagram" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        تابعنا على انستغرام
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-tag">
+            جميع الحقوق محفوظة © مفتاح الإنجاز للخدمات الأكاديمية المتميزة
+        </footer>
+    </div>
+
+</body>
+</html>
